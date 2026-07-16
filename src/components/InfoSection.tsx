@@ -20,8 +20,11 @@ const InfoSection = () => {
     },
   ];
 
+  const scrollTo = (href: string) =>
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   return (
-    <section className="bg-background py-20 md:py-32">
+    <section id="why-compete" className="scroll-mt-20 bg-background py-20 md:py-32">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="mb-16 text-center">
@@ -60,7 +63,7 @@ const InfoSection = () => {
 
         {/* CTA Section */}
         <div className="mt-16 text-center">
-          <Button variant="hero" size="lg">
+          <Button variant="hero" size="lg" onClick={() => scrollTo("#details")}>
             View Tournament Schedule
           </Button>
         </div>

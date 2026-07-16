@@ -1,33 +1,37 @@
 import { Button } from "@/components/ui/button";
 import fieldImage from "@/assets/field-aerial.jpg";
 import { MapPin, Calendar, Users, DollarSign } from "lucide-react";
+import { TOURNAMENT } from "@/lib/tournament";
 
 const TournamentDetails = () => {
   const details = [
     {
       icon: Calendar,
       label: "DATES",
-      value: "June 15-17, 2024",
+      value: TOURNAMENT.datesLabel,
     },
     {
       icon: MapPin,
       label: "LOCATION",
-      value: "Elite Sports Complex",
+      value: TOURNAMENT.location,
     },
     {
       icon: Users,
       label: "DIVISIONS",
-      value: "10U - 18U",
+      value: TOURNAMENT.divisions,
     },
     {
       icon: DollarSign,
       label: "ENTRY FEE",
-      value: "$595 per team",
+      value: TOURNAMENT.entryFee,
     },
   ];
 
+  const scrollTo = (href: string) =>
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   return (
-    <section className="bg-muted py-20 md:py-32">
+    <section id="details" className="scroll-mt-20 bg-muted py-20 md:py-32">
       <div className="container mx-auto px-4">
         <div className="grid gap-0 md:grid-cols-2">
           {/* Image Side */}
@@ -75,12 +79,13 @@ const TournamentDetails = () => {
               and exposure to college scouts make this a premier tournament experience.
             </p>
 
-            <Button 
-              variant="heroOutline" 
+            <Button
+              variant="heroOutline"
               size="lg"
               className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+              onClick={() => scrollTo("#register")}
             >
-              View Full Schedule
+              Register Your Team
             </Button>
           </div>
         </div>

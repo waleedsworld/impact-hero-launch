@@ -1,20 +1,26 @@
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import InfoSection from "@/components/InfoSection";
 import TournamentDetails from "@/components/TournamentDetails";
 import TournamentHighlights from "@/components/TournamentHighlights";
 import RegistrationInfo from "@/components/RegistrationInfo";
 import CallToAction from "@/components/CallToAction";
+import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <main className="min-h-screen">
-      <Hero />
-      <InfoSection />
-      <TournamentDetails />
-      <TournamentHighlights />
-      <RegistrationInfo />
-      <CallToAction />
-    </main>
+    <>
+      <Navbar />
+      <main id="top" className="min-h-screen">
+        <Hero />
+        <InfoSection />
+        <TournamentDetails />
+        <TournamentHighlights />
+        <RegistrationInfo />
+        <CallToAction />
+      </main>
+      <Footer />
+    </>
   );
 };
 

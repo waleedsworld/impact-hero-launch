@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RegistrationDialog } from "@/components/RegistrationDialog";
+import { TOURNAMENT } from "@/lib/tournament";
 
 const CallToAction = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -22,13 +23,13 @@ const CallToAction = () => {
           >
             Register Your Team
           </Button>
-          <Button 
-            variant="secondary" 
+          <Button
+            variant="secondary"
             size="xl"
             className="w-full sm:w-auto"
-            onClick={() => setIsDialogOpen(true)}
+            asChild
           >
-            Contact Us
+            <a href={`mailto:${TOURNAMENT.email}`}>Contact Us</a>
           </Button>
         </div>
 

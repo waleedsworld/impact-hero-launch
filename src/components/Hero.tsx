@@ -19,14 +19,14 @@ const Hero = () => {
       <div className="relative z-10 flex h-full items-center justify-center px-4">
         <div className="max-w-5xl text-center animate-fade-in">
           {/* Main Headline */}
-          <h1 className="mb-6 font-headline text-7xl font-black uppercase leading-none tracking-tighter text-white md:text-8xl lg:text-9xl">
+          <h1 className="mb-6 font-headline text-6xl font-black uppercase leading-none tracking-tighter text-white sm:text-7xl md:text-8xl lg:text-9xl">
             DC34
             <br />
             <span className="text-secondary">INVITATIONAL</span>
           </h1>
 
           {/* Subheadline */}
-          <p className="mb-8 font-body text-xl font-medium uppercase tracking-wide text-white/90 md:text-2xl">
+          <p className="mb-8 font-body text-lg font-medium uppercase tracking-wide text-white/90 sm:text-xl md:text-2xl">
             Premier Fastpitch Tournament • Elite Competition
           </p>
 

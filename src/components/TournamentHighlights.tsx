@@ -4,7 +4,7 @@ import catcherImage from "@/assets/catcher-portrait.jpg";
 
 const TournamentHighlights = () => {
   return (
-    <section className="bg-background py-20 md:py-32">
+    <section id="highlights" className="scroll-mt-20 bg-background py-20 md:py-32">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="mb-16 text-center">

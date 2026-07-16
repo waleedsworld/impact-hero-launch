@@ -1,5 +1,6 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
   const location = useLocation();
@@ -9,15 +10,20 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center">
+      <p className="mb-2 font-body text-sm font-bold uppercase tracking-[0.3em] text-primary">
+        Foul Ball
+      </p>
+      <h1 className="font-headline text-8xl font-black uppercase leading-none tracking-tighter text-foreground md:text-9xl">
+        404
+      </h1>
+      <p className="mb-8 mt-4 max-w-md font-body text-lg text-muted-foreground">
+        Looks like this page struck out. The play you were looking for isn't on the field.
+      </p>
+      <Button variant="hero" size="lg" asChild>
+        <Link to="/">Back to Home Plate</Link>
+      </Button>
+    </main>
   );
 };
 

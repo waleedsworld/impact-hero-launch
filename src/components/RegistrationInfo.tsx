@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RegistrationDialog } from "@/components/RegistrationDialog";
 import { CheckCircle2 } from "lucide-react";
+import { TOURNAMENT } from "@/lib/tournament";
 
 const RegistrationInfo = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -14,8 +15,11 @@ const RegistrationInfo = () => {
     "Digital team photos and highlights",
   ];
 
+  const scrollTo = (href: string) =>
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   return (
-    <section className="bg-background py-20 md:py-32">
+    <section id="register" className="scroll-mt-20 bg-background py-20 md:py-32">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-4xl">
           {/* Header */}
@@ -52,8 +56,8 @@ const RegistrationInfo = () => {
             
             <div className="space-y-4 font-body text-base text-muted-foreground">
               <p>
-                <strong className="text-foreground">Early Bird Discount:</strong> Register 
-                by April 30th and save $50 per team.
+                <strong className="text-foreground">Early Bird Discount:</strong> Register
+                by {TOURNAMENT.earlyBirdDeadline} and save $50 per team.
               </p>
               <p>
                 <strong className="text-foreground">Entry Fee:</strong> $595 per team 
@@ -80,8 +84,13 @@ const RegistrationInfo = () => {
             >
               Register Now
             </Button>
-            <Button variant="outline" size="xl" className="w-full sm:w-auto">
-              Download Rules
+            <Button
+              variant="outline"
+              size="xl"
+              className="w-full sm:w-auto"
+              onClick={() => scrollTo("#details")}
+            >
+              View Details
             </Button>
           </div>
 
